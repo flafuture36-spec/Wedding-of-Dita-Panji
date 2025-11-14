@@ -1,0 +1,208 @@
+
+body {
+ margin:0;
+ background:#f5efe3;
+ font-family:Cinzel,serif;
+ text-align:center;
+}
+
+#opening {
+ position:fixed; inset:0;
+ background:linear-gradient(180deg,#fff3d8,#f5e0b8);
+ display:flex; align-items:center; justify-content:center;
+ z-index:9999;
+}
+
+.opening-title { color:#b8955a; letter-spacing:2px; }
+.opening-names { font-family:"Great Vibes"; font-size:48px; color:#b8955a; }
+
+.btn-gold {
+ background:linear-gradient(145deg,#d4b886,#b8955a);
+ padding:14px 35px;
+ border:3px solid #e7d4a3;
+ border-radius:30px;
+ color:white; font-size:18px;
+ cursor:pointer; transition:.3s;
+ box-shadow:0 5px 15px rgba(0,0,0,0.25);
+}
+.btn-gold:hover { transform:scale(1.07); }
+
+.hidden { display:none; }
+
+.photo-wrapper { margin-top:40px; }
+.photo-circle {
+ width:160px; height:160px;
+ border-radius:50%; object-fit:cover;
+ border:4px solid #d4b886;
+}
+
+.couple { font-family:"Great Vibes"; font-size:50px; color:#b8955a; }
+
+.countdown-box { margin-top:25px; color:#b8955a; }
+#countdown { font-size:22px; margin-top:10px; }
+
+.section-title {
+ margin-top:40px;
+ font-size:24px;
+ color:#b8955a;
+}
+
+.info { font-size:18px; color:#7a6a4a; margin-top:10px; }
+
+.map-box {
+ margin:15px auto; width:90%;
+ border:3px solid #e7d4a3;
+ border-radius:10px; overflow:hidden;
+}
+.signature {
+    margin: 35px 0 50px;
+}
+
+.sig-line {
+    font-size: 1rem;
+    color: #b2905e;
+    letter-spacing: 2px;
+}
+
+#leafContainer {
+ position:fixed; top:0; left:0;
+ width:100%; height:100%;
+ pointer-events:none;
+ z-index:9999;
+}
+
+.leaf {
+ position:absolute;
+ width:20px; height:20px;
+ background:url('daun-emas.png');
+ background-size:cover;
+ animation:fall linear infinite;
+ opacity:.85;
+}
+
+@keyframes fall {
+ 0% { transform:translateY(-10px) rotate(0deg); }
+ 100% { transform:translateY(110vh) rotate(360deg); }
+}
+
+/* Samakan font paragraf "Dengan segala kerendahan hati..." 
+   dengan font bagian tanggal (class .info) */
+.opening-top {
+    font-size: 18px;
+    color: #7a6a4a;
+    font-family: Cinzel, serif;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+/* Samakan font signature dengan font tanggal (.info) */
+.sig-names {
+    font-family: Cinzel, serif;
+    font-size: 18px;
+    color: #7a6a4a;
+    letter-spacing: 1px;
+    font-weight: normal;
+}
+/* Animasi elegan saat opening hilang */
+.fade-out {
+    animation: fadeOutZoom 0.8s ease forwards;
+}
+
+@keyframes fadeOutZoom {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.95);
+        filter: blur(6px);
+    }
+}
+
+/* Konten muncul elegan */
+#content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+#content.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+#leafContainer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.leaf {
+    position: absolute;
+    background: url('daun-emas.png');
+    background-size: cover;
+    opacity: 0.9;
+    filter: drop-shadow(0px 3px 4px rgba(0,0,0,0.25));
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) translateX(0px) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) translateX(40px) rotate(360deg);
+        opacity: 0.7;
+    }
+}
+
+/* Animasi elegan untuk opening */
+.opening-animate {
+    animation: meltFade 1.2s ease forwards;
+}
+
+@keyframes meltFade {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0px);
+    }
+    40% {
+        opacity: .85;
+        transform: scale(1.03);
+        filter: blur(2px);
+    }
+    70% {
+        opacity: .4;
+        transform: scale(0.97);
+        filter: blur(5px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.92);
+        filter: blur(10px);
+    }
+}
+
+/* Konten muncul super elegan */
+#content {
+    opacity: 0;
+    transform: translateY(25px) scale(0.98);
+    filter: blur(4px);
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease,
+        filter 1.2s ease;
+}
+
+#content.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+}
